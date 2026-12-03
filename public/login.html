@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>login</h1>
+
+    <form id="loginForm">
+        <input type="email" placeholder="email" name="email" />
+        <input type="password" placeholder="password" name="password" />
+        <button type="submit">enviar</button>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script>
+
+        const loginForm = document.querySelector('#loginForm');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = e.target.email.value;
+            const password = e.target.password.value;
+
+            try {
+                const { data } = await axios.post('/api/v1/users/signIn', {
+                    email,
+                    password
+                });
+                console.log(data)
+                localStorage.setItem('token',data.token)
+                window.location.href='/profile'
+            } catch (error) {
+                console.error('Error en el login:', error.response?.data || error.message);
+                alert(error.response?.data?.msg || 'Credenciales incorrectas');
+            }
+
+        })
+
+    </script>
+
+
+</body>
+
+</html>

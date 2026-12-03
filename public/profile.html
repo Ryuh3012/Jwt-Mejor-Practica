@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>profile</h1>
+    <h2>UserName: <span id="userName"></span></h2>
+    <h3>email: <span id="email"></span></h2>
+
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+        <script>
+            const userName = document.querySelector('#userName')
+            const email = document.querySelector('#email')
+            const token = localStorage.getItem('token')
+
+            axios.get('/api/v1/users/profile', {
+                headers:
+                {
+                    Authorization:
+                        `Bearer ${token}`
+                }
+
+            })
+                .then(({ data }) => {
+                    
+                    userName.textContent = data.token.user
+                    email.textContent = data.token.email
+                }).catch((err) => {
+                    console.log(err)
+                });
+
+        </script>
+</body>
+
+
+</html>
